@@ -334,13 +334,6 @@ img { max-width: 100%; }
   line-height: 1;
 }
 
-.stat-suffix {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: var(--gold);
-  line-height: 1;
-}
 
 .stat-label {
   font-size: .7rem;
@@ -1121,7 +1114,7 @@ img { max-width: 100%; }
   .contact-layout { grid-template-columns: 1fr; gap: 40px; }
 
   .hero-stats { gap: 24px; }
-  .stat-number, .stat-suffix { font-size: 2rem; }
+  .stat-number { font-size: 2rem; }
 }
 
 @media (max-width: 768px) {
@@ -1161,8 +1154,18 @@ img { max-width: 100%; }
 @media (max-width: 480px) {
   .hero-actions { flex-direction: column; align-items: stretch; }
   .btn { justify-content: center; }
-  .hero-stats { flex-direction: column; gap: 16px; }
-  .stat-divider { width: 60px; height: 1px; }
+  .hero { min-height: 100svh; padding-block: 96px 44px; }
+  .hero-description { margin-bottom: 32px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    align-items: start;
+    margin-bottom: 32px;
+  }
+  .stat-number { font-size: clamp(1.35rem, 6.25vw, 1.9rem); }
+  .stat-label { font-size: .63rem; }
+  .stat-divider, .hero-scroll-hint { display: none; }
   .about-cards { grid-template-columns: 1fr 1fr; }
 }
 
@@ -1352,13 +1355,41 @@ img { max-width: 100%; }
 }
 
 /* ── Full Legal Name Display ── */
-.hero-fullname {
+.hero-name .hero-fullname {
+  display: block;
+  line-height: 1.5;
   font-family: 'Inter', sans-serif;
   font-size: clamp(.8rem, 1.8vw, 1rem);
   font-weight: 400;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.38);
-  margin-bottom: 10px;
-  margin-top: -8px;
+  color: #d6daea;
+  margin-top: .65rem;
+}
+.web-projects-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+}
+
+.web-projects-list li {
+  padding: 1.15rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .05);
+}
+
+.web-projects-list a {
+  color: var(--gold-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.web-projects-list p {
+  margin-top: .35rem;
+  color: #d6daea;
+  font-size: .92rem;
 }
